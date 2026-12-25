@@ -72,6 +72,11 @@ Tag yang tersedia untuk rilis ini:
 
 Image mendukung **`linux/amd64`** dan Python 3.12.
 
+- Digest `1.6.0`: `sha256:8e94f9d402792f99912313727c1121567b5defb6dd0e08659ead2a37b5c33d12`
+- Workflow build: `51694341491`
+- Akses anonim GHCR sudah diverifikasi dengan `docker manifest inspect`.
+- Release: https://github.com/prihadi-r/mai_project_vp/releases/tag/v1.6.0
+
 ## Quick start
 
 Butuh Docker Engine dengan Compose v2.
