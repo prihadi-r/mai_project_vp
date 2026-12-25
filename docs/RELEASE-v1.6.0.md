@@ -23,8 +23,8 @@
 - Basis: `odoo:18.0`, Python 3.12, linux/amd64
 - Manifest loader Odoo dipatch agar menerima `__manifest__.json`
 - Compose: PostgreSQL 16 + init service + Odoo
-- Digest image `1.6.0`: `sha256:8e94f9d402792f99912313727c1121567b5defb6dd0e08659ead2a37b5c33d12`
-- Workflow: `51694341491` (success)
+- Digest image `1.6.0`: `sha256:a875484fa6fa51bab274dad673b10c13a5638ed0b5d41392a002a515237c3ece`
+- Workflow: `51694138573` (success)
 - Akses anonim GHCR terverifikasi.
 
 ## Verifikasi
