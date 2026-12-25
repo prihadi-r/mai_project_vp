@@ -72,8 +72,8 @@ Tag yang tersedia untuk rilis ini:
 
 Image mendukung **`linux/amd64`** dan Python 3.12.
 
-- Digest `1.6.0`: `sha256:a875484fa6fa51bab274dad673b10c13a5638ed0b5d41392a002a515237c3ece`
-- Workflow build: `51694138573`
+- Digest `1.6.1`: `sha256:aa28ae09c853f331baa4fb1746c31fb988a3a511d61cc66e4dcb70ec38fc036f`
+- Workflow build: `51696095815`
 - Akses anonim GHCR sudah diverifikasi dengan `docker manifest inspect`.
 - Release: https://github.com/prihadi-r/mai_project_vp/releases/tag/v1.6.1
 

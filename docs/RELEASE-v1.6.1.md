@@ -20,8 +20,8 @@
 
 - Image dibangun oleh GitHub Actions.
 - Compose default memakai tag `1.6.1`.
-- Digest image: `PENDING`.
-- Workflow: `PENDING`.
+- Digest image: `sha256:aa28ae09c853f331baa4fb1746c31fb988a3a511d61cc66e4dcb70ec38fc036f`
+- Workflow: `51696095815` (success).
 
 ## Verifikasi
 
