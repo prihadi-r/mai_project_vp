@@ -5,12 +5,12 @@
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-image-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![GHCR](https://img.shields.io/badge/GHCR-mai__project__vp-181717?style=for-the-badge&logo=github&logoColor=white)
-![Version](https://img.shields.io/badge/version-1.6.0-714B67?style=for-the-badge)
-![License](https://img.shields.io/badge/license-LGPL--3-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.6.1-714B67?style=for-the-badge)
+![License](https://img.shields.io/badge/license-Pay--per--Use%20by%20contract-9C6B33?style=for-the-badge)
 ![Release](https://img.shields.io/github/v/release/prihadi-r/mai_project_vp?style=for-the-badge)
 
 **Executive Project Monitor VP** adalah distribusi **compiled Cython** dari modul
-Odoo 18 **Executive Project Monitor**. Repositori publik ini hanya berisi hasil
+Odoo 18 **Executive Project Monitor**, dilisensikan secara **Pay-per-Use melalui kontrak tertulis**. Repositori publik ini hanya berisi hasil
 terkompilasi: ekstensi `.so`, XML/CSV, aset UI statis, dan manifest JSON.
 **Tidak ada file `.py` di repositori maupun di `/mnt/extra-addons` image.**
 
@@ -22,7 +22,7 @@ terkompilasi: ekstensi `.so`, XML/CSV, aset UI statis, dan manifest JSON.
 - Registry: `ghcr.io/prihadi-r/mai_project_vp`
 - Dashboard OWL eksekutif, laporan, checklist, tiga group akses, dan REST API mobile
 
-Konten addon terkompilasi identik dengan modul sumber versi `18.0.1.6.0`.
+Rilis distribusi **1.6.1** berisi modul `exec_project_monitor` versi `18.0.1.6.0` dengan lisensi proprietary Pay-per-Use; rilis historis 1.6.0 tetap menjadi riwayat LGPL-3.
 
 ## Fitur
 
@@ -59,15 +59,15 @@ Konten addon terkompilasi identik dengan modul sumber versi `18.0.1.6.0`.
 ## Docker image
 
 ```bash
-docker pull ghcr.io/prihadi-r/mai_project_vp:1.6.0
+docker pull ghcr.io/prihadi-r/mai_project_vp:1.6.1
 ```
 
 Tag yang tersedia untuk rilis ini:
 
 | Tag | Keterangan |
 | --- | --- |
-| `1.6.0` | rilis ini |
-| `v1.6.0` | alias dengan awalan `v` |
+| `1.6.1` | rilis lisensi Pay-per-Use ini |
+| `v1.6.1` | alias dengan awalan `v` |
 | `latest` | build terbaru yang diterbitkan |
 
 Image mendukung **`linux/amd64`** dan Python 3.12.
@@ -75,7 +75,7 @@ Image mendukung **`linux/amd64`** dan Python 3.12.
 - Digest `1.6.0`: `sha256:a875484fa6fa51bab274dad673b10c13a5638ed0b5d41392a002a515237c3ece`
 - Workflow build: `51694138573`
 - Akses anonim GHCR sudah diverifikasi dengan `docker manifest inspect`.
-- Release: https://github.com/prihadi-r/mai_project_vp/releases/tag/v1.6.0
+- Release: https://github.com/prihadi-r/mai_project_vp/releases/tag/v1.6.1
 
 ## Quick start
 
@@ -172,4 +172,13 @@ dan `db_name = mai_project`, sehingga route Bearer bekerja untuk database terseb
 
 ## Lisensi
 
-LGPL-3.0. Lihat [LICENSE](LICENSE).
+**Executive Project Monitor — Pay-per-Use Commercial License.**
+
+Penggunaan, distribusi, hosting, atau eksploitasi komersial Software hanya diperbolehkan berdasarkan **kontrak Pay-per-Use tertulis yang ditandatangani Lisensor dan Licensee**. Tanpa kontrak tersebut, tidak ada lisensi yang diberikan.
+
+- Ketentuan lengkap: [LICENSE.md](LICENSE.md)
+- Template kontrak: [docs/PAY-PER-USE-CONTRACT.md](docs/PAY-PER-USE-CONTRACT.md)
+- Metadata manifest addon: `Other proprietary`
+- Odoo 18 dan komponen pihak ketiga lain tetap mengikuti lisensi masing-masing (Odoo: LGPL).
+- Rilis **1.6.1** dan seterusnya memakai lisensi Pay-per-Use; rilis historis **1.6.0** dipublikasikan dengan LGPL-3.
+- Pertanyaan lisensi: [github.com/prihadi-r](https://github.com/prihadi-r)

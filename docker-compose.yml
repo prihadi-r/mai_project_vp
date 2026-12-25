@@ -26,7 +26,7 @@ services:
     restart: unless-stopped
 
   init:
-    image: ${MAI_PROJECT_VP_IMAGE:-ghcr.io/prihadi-r/mai_project_vp:1.6.0}
+    image: ${MAI_PROJECT_VP_IMAGE:-ghcr.io/prihadi-r/mai_project_vp:1.6.1}
     platform: linux/amd64
     profiles: ["init"]
     depends_on:
@@ -51,7 +51,7 @@ services:
       - --no-http
 
   odoo:
-    image: ${MAI_PROJECT_VP_IMAGE:-ghcr.io/prihadi-r/mai_project_vp:1.6.0}
+    image: ${MAI_PROJECT_VP_IMAGE:-ghcr.io/prihadi-r/mai_project_vp:1.6.1}
     platform: linux/amd64
     depends_on:
       db:

@@ -6,16 +6,17 @@
 # can read __manifest__.json.
 FROM odoo:18.0
 
-ARG MAI_PROJECT_VP_VERSION=1.6.0
+ARG MAI_PROJECT_VP_VERSION=1.6.1
 
 LABEL org.opencontainers.image.title="Executive Project Monitor VP" \
       org.opencontainers.image.description="Compiled Cython release of Executive Project Monitor for Odoo 18" \
       org.opencontainers.image.source="https://github.com/prihadi-r/mai_project_vp" \
       org.opencontainers.image.version="${MAI_PROJECT_VP_VERSION}" \
-      org.opencontainers.image.licenses="LGPL-3.0"
+      org.opencontainers.image.licenses="LicenseRef-PayPerUse"
 
 USER root
-COPY LICENSE /opt/mai-project/LICENSE
+COPY LICENSE.md /opt/mai-project/LICENSE.md
+COPY docs/PAY-PER-USE-CONTRACT.md /opt/mai-project/docs/PAY-PER-USE-CONTRACT.md
 COPY odoo.conf /etc/odoo/odoo.conf
 COPY addons /mnt/extra-addons
 COPY docker/patch-odoo-manifest-loader.sh /usr/local/bin/mai-project-patch-manifest
