@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_project_project_exec_form" model="ir.ui.view">
+        <field name="name">project.project.form.exec</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <form string="Proyek" class="o_form_project_project epm-project-form">
+                <header>
+                    <button name="action_open_lead" string="Buka Peluang" type="object"
+                            invisible="not exec_lead_id"/>
+                    <button name="action_open_checklist_tasks" string="Semua Task Checklist" type="object"
+                            invisible="exec_checklist_total_count == 0"/>
+                    <field name="exec_stage_id" widget="statusbar"
+                           options="{'clickable': '1'}"
+                           domain="[('exec_is_pipeline', '=', True)]"/>
+                </header>
+                <sheet>
+                    <field name="active" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="exec_checklist_total_count" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Proyek"/>
+                        <h1><field name="name" placeholder="Nama proyek"/></h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="partner_id" string="Pelanggan"/>
+                            <field name="user_id" string="PIC"/>
+                            <field name="date_start" string="Tanggal mulai"/>
+                        </group>
+                        <group>
+                            <field name="exec_lead_id" string="Peluang sumber" readonly="1"/>
+                            <field name="privacy_visibility" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Ringkasan eksekutif" class="epm-summary">
+                        <group>
+                            <field name="exec_health_status_id" widget="radio"
+                                   options="{'horizontal': True}" string="Kesehatan"/>
+                            <field name="exec_progress_total" string="Progres keseluruhan" widget="progressbar"
+                                   options="{'max_value': 100}"/>
+                            <field name="exec_progress_total_label" readonly="1" nolabel="1" class="text-muted"/>
+                            <field name="exec_progress_active" string="Progres tahap aktif" widget="progressbar"
+                                   options="{'max_value': 100}"/>
+                            <field name="exec_progress_active_label" readonly="1" nolabel="1" class="text-muted"/>
+                        </group>
+                        <group>
+                            <field name="exec_active_issue" string="Isu aktif"/>
+                            <field name="exec_issue_since" string="Tanggal kejadian"/>
+                            <field name="exec_latest_update" string="Update terakhir" readonly="1"/>
+                            <field name="exec_latest_update_on" string="Update terakhir pada" readonly="1"/>
+                            <field name="exec_latest_update_by_id" string="Update oleh" readonly="1"/>
+                            <field name="activity_summary" string="Aktivitas berikutnya" readonly="1"/>
+                            <field name="activity_date_deadline" string="Batas waktu" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Checklist" name="exec_checklist">
+                            <field name="exec_checklist_payload" widget="exec_checklist" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Detail" name="exec_detail">
+                            <group>
+                                <field name="description" string="Deskripsi proyek" placeholder="Deskripsi proyek..."/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter reload_on_follower="True"/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_project_project_exec_list" model="ir.ui.view">
+        <field name="name">project.project.list.exec</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <list string="Proyek" default_order="date_start desc, id desc" class="epm-project-list">
+                <field name="active" column_invisible="1"/>
+                <field name="exec_health_level" column_invisible="1"/>
+                <field name="exec_stage_sequence" column_invisible="1"/>
+                <field name="name" string="Proyek" class="fw-bold"/>
+                <field name="partner_id" string="Pelanggan"/>
+                <field name="user_id" string="PIC" widget="many2one_avatar_user"/>
+                <field name="exec_stage_id" string="Tahap" widget="badge"
+                       decoration-muted="exec_stage_sequence == 1"
+                       decoration-info="exec_stage_sequence == 2"
+                       decoration-primary="exec_stage_sequence == 3"
+                       decoration-success="exec_stage_sequence == 4"/>
+                <field name="exec_progress_total" string="Progres total" widget="progressbar"
+                       options="{'max_value': 100}"/>
+                <field name="exec_progress_active" string="Progres aktif" widget="progressbar"
+                       options="{'max_value': 100}"/>
+                <field name="exec_health_status_id" string="Kesehatan" widget="badge"
+                       decoration-success="exec_health_level == 0"
+                       decoration-warning="exec_health_level == 1"
+                       decoration-danger="exec_health_level == 2"/>
+                <field name="exec_active_issue" string="Isu aktif"/>
+                <field name="exec_latest_update" string="Update terakhir" readonly="1"/>
+                <field name="activity_summary" string="Aktivitas berikutnya"/>
+                <field name="activity_date_deadline" string="Batas waktu"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_project_project_exec_search" model="ir.ui.view">
+        <field name="name">project.project.search.exec</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <search string="Cari Proyek">
+                <field name="name" string="Proyek"/>
+                <field name="partner_id" string="Pelanggan"/>
+                <field name="user_id" string="PIC"/>
+                <field name="exec_stage_id" string="Tahap"/>
+                <field name="exec_health_status_id" string="Kesehatan"/>
+                <filter name="attention" string="Perlu perhatian" domain="[('exec_health_level', '&gt;', 0)]"/>
+                <filter name="mine" string="Milik saya" domain="[('create_uid', '=', uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_stage" string="Tahap" context="{'group_by': 'exec_stage_id'}"/>
+                    <filter name="group_health" string="Kesehatan" context="{'group_by': 'exec_health_status_id'}"/>
+                    <filter name="group_user" string="PIC" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_exec_project_project" model="ir.actions.act_window">
+        <field name="name">Proyek</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('exec_lead_id', '!=', False)]</field>
+        <field name="search_view_id" ref="view_project_project_exec_search"/>
+        <field name="context">{'create': False}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'sequence': 1, 'view_mode': 'list', 'view_id': ref('view_project_project_exec_list')}), (0, 0, {'sequence': 2, 'view_mode': 'form', 'view_id': ref('view_project_project_exec_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Proyek muncul setelah peluang ditandai Won.</p>
+        </field>
+    </record>
+    <record id="view_project_project_report_stage_pivot" model="ir.ui.view">
+        <field name="name">project.project.report.stage.pivot</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <pivot string="Proyek berdasarkan Stage">
+                <field name="exec_stage_id" type="row" string="Stage"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_exec_project_report" model="ir.actions.act_window">
+        <field name="name">Proyek per Kesehatan</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('exec_lead_id', '!=', False)]</field>
+        <field name="context">{'group_by': 'exec_health_status_id', 'create': False}</field>
+        <field name="search_view_id" ref="view_project_project_exec_search"/>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'sequence': 1, 'view_mode': 'list', 'view_id': ref('view_project_project_exec_list')}), (0, 0, {'sequence': 2, 'view_mode': 'form', 'view_id': ref('view_project_project_exec_form')})]"/>
+    </record>
+
+    <record id="action_exec_project_report_stage" model="ir.actions.act_window">
+        <field name="name">Proyek berdasarkan Stage</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="domain">[('exec_lead_id', '!=', False), ('active', '=', True)]</field>
+        <field name="context">{'pivot_measures': ['__count__'], 'create': False}</field>
+        <field name="search_view_id" ref="view_project_project_exec_search"/>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'sequence': 1, 'view_mode': 'pivot', 'view_id': ref('view_project_project_report_stage_pivot')}), (0, 0, {'sequence': 2, 'view_mode': 'list', 'view_id': ref('view_project_project_exec_list')}), (0, 0, {'sequence': 3, 'view_mode': 'form', 'view_id': ref('view_project_project_exec_form')})]"/>
+    </record>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_exec_convert_project_wizard_form" model="ir.ui.view">
+        <field name="name">exec.convert.project.wizard.form</field>
+        <field name="model">exec.convert.project.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Konversi ke Proyek">
+                <field name="lead_id" invisible="1"/>
+                <div class="oe_title">
+                    <h1>Konversi ke Proyek</h1>
+                    <p class="text-muted">Peluang akan ditandai Won dan dikonversi menjadi proyek.</p>
+                </div>
+                <group>
+                    <field name="name" string="Nama Proyek"/>
+                    <field name="project_manager_id" string="Manajer Proyek"/>
+                    <field name="date_start" string="Tanggal Mulai"/>
+                </group>
+                <group>
+                    <field name="summary_html" nolabel="1" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_convert" string="Buat Proyek" type="object" class="btn-primary"/>
+                    <button string="Batal" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

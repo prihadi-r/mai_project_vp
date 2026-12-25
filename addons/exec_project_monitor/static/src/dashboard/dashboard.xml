@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="exec_project_monitor.Dashboard">
+        <div class="epm-dashboard o_action">
+            <div t-if="state.loading and !state.data" class="epm-dashboard-loading">
+                <div class="spinner-border text-primary" role="status"/>
+                <div class="mt-2">Memuat dashboard…</div>
+            </div>
+
+            <div t-elif="state.error" class="epm-dashboard-error">
+                <div class="alert alert-danger">
+                    <strong>Dashboard tidak dapat dimuat.</strong>
+                    <div t-esc="state.error"/>
+                </div>
+                <button class="btn btn-primary" t-on-click="() => this.load()">Coba lagi</button>
+            </div>
+
+            <t t-else="">
+                <div class="epm-dashboard-head">
+                    <div>
+                        <h1 class="epm-dashboard-title">Dashboard</h1>
+                        <p class="epm-dashboard-subtitle">
+                            Ringkasan peluang dan proyek · <span t-esc="state.data.period_label"/>
+                        </p>
+                    </div>
+                    <div class="epm-dashboard-controls">
+                        <button class="epm-btn epm-btn-ghost" t-on-click="exportXlsx">
+                            <i class="fa fa-download me-1"/> Ekspor
+                        </button>
+                        <select class="epm-select" t-on-change="(ev) => this.changePeriod(ev.target.value)">
+                            <option t-foreach="state.data.periods" t-as="p" t-key="p.value"
+                                    t-att-value="p.value"
+                                    t-att-selected="p.value === state.data.period"
+                                    t-esc="p.label"/>
+                        </select>
+                        <span class="epm-scope-pill">
+                            <i class="fa fa-user-o me-1"/><span t-esc="state.data.scope_label"/>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="epm-kpi-grid">
+                    <div class="epm-card epm-kpi">
+                        <div class="epm-kpi-top">
+                            <span class="epm-kpi-label">Nilai pipeline aktif</span>
+                            <span class="epm-kpi-icon epm-kpi-icon-primary"><i class="fa fa-line-chart"/></span>
+                        </div>
+                        <div class="epm-kpi-value" t-esc="formatMoney(state.data.kpi.pipeline_value)"/>
+                        <div class="epm-kpi-sub">
+                            <span t-esc="state.data.kpi.open_lead_count"/> peluang terbuka
+                        </div>
+                    </div>
+                    <div class="epm-card epm-kpi epm-kpi-clickable" role="button"
+                         title="Buka daftar proyek berjalan"
+                         t-on-click="() => this.openKpi('projects')">
+                        <div class="epm-kpi-top">
+                            <span class="epm-kpi-label">Proyek berjalan</span>
+                            <span class="epm-kpi-icon epm-kpi-icon-blue"><i class="fa fa-briefcase"/></span>
+                        </div>
+                        <div class="epm-kpi-value" t-esc="formatNumber(state.data.kpi.project_count)"/>
+                        <div class="epm-kpi-sub">
+                            <span t-esc="onTrackCount"/> on track · <span t-esc="state.data.kpi.attention_count"/> perlu perhatian
+                        </div>
+                    </div>
+                    <div class="epm-card epm-kpi epm-kpi-clickable" role="button"
+                         title="Buka daftar peluang tertutup"
+                         t-on-click="() => this.openKpi('win_rate')">
+                        <div class="epm-kpi-top">
+                            <span class="epm-kpi-label">Win rate</span>
+                            <span class="epm-kpi-icon epm-kpi-icon-green"><i class="fa fa-check"/></span>
+                        </div>
+                        <div class="epm-kpi-value"><span t-esc="formatPct(state.data.kpi.win_rate)"/>%</div>
+                        <div class="epm-kpi-sub">
+                            <span t-esc="state.data.kpi.won_count"/> menang dari
+                            <span t-esc="state.data.kpi.closed_count"/> peluang tertutup
+                        </div>
+                    </div>
+                    <div class="epm-card epm-kpi epm-kpi-clickable" role="button"
+                         title="Buka daftar proyek yang perlu perhatian"
+                         t-on-click="() => this.openKpi('attention')">
+                        <div class="epm-kpi-top">
+                            <span class="epm-kpi-label">Perlu perhatian</span>
+                            <span class="epm-kpi-icon epm-kpi-icon-amber"><i class="fa fa-exclamation-triangle"/></span>
+                        </div>
+                        <div class="epm-kpi-value" t-esc="formatNumber(state.data.kpi.attention_count)"/>
+                        <div class="epm-kpi-sub">
+                            <span t-esc="offTrackCount"/> off track · <span t-esc="atRiskCount"/> at risk
+                        </div>
+                    </div>
+                </div>
+
+                <div class="epm-dashboard-mid">
+                    <div class="epm-card epm-pipeline-card">
+                        <div class="epm-card-head">
+                            <div>
+                                <h2 class="epm-card-title">Pipeline per tahap</h2>
+                                <div class="epm-card-subtitle">Nilai peluang terbuka menurut tahap</div>
+                            </div>
+                            <div class="epm-card-meta">
+                                <button class="epm-link" t-on-click="openLeads">
+                                    <span t-esc="state.data.kpi.open_lead_count"/> peluang terbuka
+                                </button>
+                            </div>
+                        </div>
+                        <div class="epm-pipeline-list">
+                            <div t-foreach="state.data.pipeline" t-as="row" t-key="row.stage_id"
+                                 class="epm-pipeline-row epm-pipeline-clickable" role="button"
+                                 t-att-title="'Buka daftar peluang ' + row.name"
+                                 t-on-click="() => this.openStage(row.stage_id)">
+                                <div class="epm-pipeline-label">
+                                    <span class="epm-stage-dot epm-stage-dot-1" t-att-class="'epm-stage-dot epm-stage-dot-' + row.sequence"/>
+                                    <span t-esc="row.name"/>
+                                    <small t-esc="row.count + ' peluang'"/>
+                                </div>
+                                <div class="epm-pipeline-track">
+                                    <div class="epm-pipeline-fill"
+                                         t-att-class="'epm-pipeline-fill epm-bar-stage-' + row.sequence"
+                                         t-att-style="'width:' + row.pct + '%'"/>
+                                </div>
+                                <div class="epm-pipeline-value" t-esc="formatMoney(row.amount)"/>
+                            </div>
+                            <div t-if="!state.data.pipeline.length" class="epm-empty">
+                                Belum ada peluang terbuka pada periode ini.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="epm-card epm-health-card">
+                        <div class="epm-card-head">
+                            <div>
+                                <h2 class="epm-card-title">Kesehatan portofolio</h2>
+                                <div class="epm-card-subtitle">
+                                    <span t-esc="state.data.kpi.project_count"/> proyek berjalan
+                                </div>
+                            </div>
+                        </div>
+                        <div class="epm-health-bar">
+                            <div t-foreach="state.data.health" t-as="health" t-key="health.id"
+                                 t-if="health.count"
+                                 class="epm-health-seg"
+                                 t-att-class="'epm-health-seg epm-health-seg-' + health.level"
+                                 t-att-style="'width:' + this.healthWidth(health)"/>
+                        </div>
+                        <div class="epm-health-legend">
+                            <div t-foreach="state.data.health" t-as="health" t-key="health.id" class="epm-health-legend-item">
+                                <span class="epm-health-dot" t-att-class="'epm-health-dot epm-health-dot-' + health.level"/>
+                                <span class="epm-health-name" t-esc="health.name"/>
+                                <strong t-esc="health.count"/>
+                            </div>
+                        </div>
+                        <div t-if="topRisk" class="epm-risk-box">
+                            <div class="epm-risk-title">Risiko utama</div>
+                            <div class="epm-risk-body" t-esc="topRisk.issue"/>
+                            <div class="epm-risk-meta" t-esc="topRisk.name + ' · ' + topRisk.health"/>
+                        </div>
+                        <div t-elif="state.data.kpi.project_count" class="epm-risk-box epm-risk-box-ok">
+                            <div class="epm-risk-title">Tidak ada risiko utama</div>
+                            <div class="epm-risk-body">Semua proyek berstatus On Track.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="epm-card epm-table-card">
+                    <div class="epm-card-head">
+                        <div>
+                            <h2 class="epm-card-title">Perlu perhatian</h2>
+                            <div class="epm-card-subtitle">
+                                <span t-esc="state.data.projects.length"/> dari
+                                <span t-esc="state.data.attention_total"/> proyek · diurutkan berdasarkan risiko
+                            </div>
+                        </div>
+                        <button class="epm-link" t-on-click="openProjects">Lihat semua proyek →</button>
+                    </div>
+                    <div class="epm-table-wrap">
+                        <table class="epm-table">
+                            <thead>
+                                <tr>
+                                    <th>PROYEK</th>
+                                    <th>PIC</th>
+                                    <th>TAHAP</th>
+                                    <th>PROGRES</th>
+                                    <th>KESEHATAN</th>
+                                    <th>ISU AKTIF</th>
+                                    <th>AKTIVITAS BERIKUTNYA</th>
+                                    <th>BATAS WAKTU</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.data.projects" t-as="project" t-key="project.id"
+                                    t-on-click="() => this.openProject(project)">
+                                    <td>
+                                        <div class="epm-project-name" t-esc="project.name"/>
+                                        <div class="epm-project-customer" t-esc="project.customer"/>
+                                    </td>
+                                    <td t-esc="project.pic"/>
+                                    <td>
+                                        <span class="epm-stage-badge"
+                                              t-att-class="'epm-stage-badge epm-stage-badge-' + project.stage_sequence"
+                                              t-esc="project.stage"/>
+                                    </td>
+                                    <td>
+                                        <div class="epm-row-progress">
+                                            <span>T</span>
+                                            <div class="epm-mini-track"><div class="epm-mini-fill epm-mini-total" t-att-style="'width:' + project.progress_total + '%'"/></div>
+                                            <b t-esc="project.progress_total + '%'"/>
+                                        </div>
+                                        <div class="epm-row-progress">
+                                            <span>A</span>
+                                            <div class="epm-mini-track"><div class="epm-mini-fill epm-mini-active" t-att-style="'width:' + project.progress_active + '%'"/></div>
+                                            <b t-esc="project.progress_active + '%'"/>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="epm-health-badge"
+                                              t-att-class="'epm-health-badge epm-health-badge-' + project.health_level"
+                                              t-esc="project.health"/>
+                                    </td>
+                                    <td class="epm-cell-issue" t-esc="project.issue"/>
+                                    <td t-esc="project.next_activity"/>
+                                    <td t-esc="project.activity_due || '—'"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div t-if="!state.data.projects.length" class="epm-empty epm-empty-table">
+                        Tidak ada proyek yang perlu perhatian pada periode ini.
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

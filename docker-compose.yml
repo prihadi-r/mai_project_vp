@@ -1,0 +1,73 @@
+# Executive Project Monitor VP — compiled Cython distribution for Odoo 18.
+#
+# First run:
+#   docker compose --profile init run --rm init
+#   docker compose up -d odoo
+#
+# The init step installs the compiled addon into the database.
+# Then open http://localhost:18099/web/login?db=mai_project
+name: mai-project-vp
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+      TZ: Asia/Jakarta
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  init:
+    image: ${MAI_PROJECT_VP_IMAGE:-ghcr.io/prihadi-r/mai_project_vp:1.6.0}
+    platform: linux/amd64
+    profiles: ["init"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      PORT: "5432"
+      USER: odoo
+      PASSWORD: odoo
+      TZ: Asia/Jakarta
+    volumes:
+      - odoo-data:/var/lib/odoo
+    command:
+      - odoo
+      - -d
+      - mai_project
+      - -i
+      - exec_project_monitor
+      - --without-demo=all
+      - --stop-after-init
+      - --no-http
+
+  odoo:
+    image: ${MAI_PROJECT_VP_IMAGE:-ghcr.io/prihadi-r/mai_project_vp:1.6.0}
+    platform: linux/amd64
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${MAI_PROJECT_VP_PORT:-18099}:8069"
+    environment:
+      HOST: db
+      PORT: "5432"
+      USER: odoo
+      PASSWORD: odoo
+      TZ: Asia/Jakarta
+    volumes:
+      - odoo-data:/var/lib/odoo
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  odoo-data:

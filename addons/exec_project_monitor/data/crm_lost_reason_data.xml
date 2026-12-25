@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="lost_reason_technical" model="crm.lost.reason">
+        <field name="name">Teknis Tidak Feasible</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_crm_lost_reason_exec_list" model="ir.ui.view">
+        <field name="name">crm.lost.reason.list.exec</field>
+        <field name="model">crm.lost.reason</field>
+        <field name="arch" type="xml">
+            <list string="Alasan Kalah" editable="bottom">
+                <field name="name" string="Alasan"/>
+                <field name="leads_count" string="Dipakai"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_crm_lost_reason_exec_form" model="ir.ui.view">
+        <field name="name">crm.lost.reason.form.exec</field>
+        <field name="model">crm.lost.reason</field>
+        <field name="arch" type="xml">
+            <form string="Alasan Kalah">
+                <sheet>
+                    <group>
+                        <field name="name" string="Alasan"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_exec_crm_lost_reason" model="ir.actions.act_window">
+        <field name="name">Alasan Kalah</field>
+        <field name="res_model">crm.lost.reason</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'sequence': 1, 'view_mode': 'list', 'view_id': ref('view_crm_lost_reason_exec_list')}), (0, 0, {'sequence': 2, 'view_mode': 'form', 'view_id': ref('view_crm_lost_reason_exec_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Daftar alasan yang wajib dipilih saat peluang ditandai Lost.</p>
+        </field>
+    </record>
+</odoo>

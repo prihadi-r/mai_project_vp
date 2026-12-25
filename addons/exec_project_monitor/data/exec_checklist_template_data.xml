@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <!-- Canvassing -->
+    <record id="exec_tpl_canvassing_1" model="exec.checklist.template">
+        <field name="name">Identifikasi kebutuhan pelanggan</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="sequence">10</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_pic"/>
+        <field name="due_days">2</field>
+    </record>
+    <record id="exec_tpl_canvassing_2" model="exec.checklist.template">
+        <field name="name">Verifikasi anggaran &amp; waktu</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="sequence">20</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_pic"/>
+        <field name="due_days">3</field>
+    </record>
+    <record id="exec_tpl_canvassing_3" model="exec.checklist.template">
+        <field name="name">Tentukan PIC &amp; stakeholder</field>
+        <field name="stage_id" ref="crm.stage_lead1"/>
+        <field name="sequence">30</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_pic"/>
+        <field name="due_days">3</field>
+    </record>
+
+    <!-- Qualification -->
+    <record id="exec_tpl_qualification_1" model="exec.checklist.template">
+        <field name="name">Survey lokasi</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="sequence">10</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_presales"/>
+        <field name="due_days">5</field>
+    </record>
+    <record id="exec_tpl_qualification_2" model="exec.checklist.template">
+        <field name="name">Analisis kebutuhan teknis</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="sequence">20</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_presales"/>
+        <field name="due_days">7</field>
+    </record>
+    <record id="exec_tpl_qualification_3" model="exec.checklist.template">
+        <field name="name">Estimasi biaya awal</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="sequence">30</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_presales"/>
+        <field name="due_days">7</field>
+    </record>
+    <record id="exec_tpl_qualification_4" model="exec.checklist.template">
+        <field name="name">Validasi kelayakan komersial</field>
+        <field name="stage_id" ref="crm.stage_lead2"/>
+        <field name="sequence">40</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_finance"/>
+        <field name="due_days">8</field>
+    </record>
+
+    <!-- Proposal / Negotiation -->
+    <record id="exec_tpl_proposal_1" model="exec.checklist.template">
+        <field name="name">Susun proposal teknis</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="sequence">10</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_presales"/>
+        <field name="due_days">3</field>
+    </record>
+    <record id="exec_tpl_proposal_2" model="exec.checklist.template">
+        <field name="name">Susun penawaran harga</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="sequence">20</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_finance"/>
+        <field name="due_days">4</field>
+    </record>
+    <record id="exec_tpl_proposal_3" model="exec.checklist.template">
+        <field name="name">Presentasi ke pelanggan</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="sequence">30</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_pic"/>
+        <field name="due_days">5</field>
+    </record>
+    <record id="exec_tpl_proposal_4" model="exec.checklist.template">
+        <field name="name">Negosiasi komersial</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="sequence">40</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_pic"/>
+        <field name="due_days">7</field>
+    </record>
+    <record id="exec_tpl_proposal_5" model="exec.checklist.template">
+        <field name="name">Review kontrak &amp; legal</field>
+        <field name="stage_id" ref="crm.stage_lead3"/>
+        <field name="sequence">50</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_legal"/>
+        <field name="due_days">8</field>
+    </record>
+
+    <!-- Won -->
+    <record id="exec_tpl_won_1" model="exec.checklist.template">
+        <field name="name">Kontrak ditandatangani</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="sequence">10</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_legal"/>
+        <field name="due_days">1</field>
+    </record>
+    <record id="exec_tpl_won_2" model="exec.checklist.template">
+        <field name="name">Serah terima ke tim delivery</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="sequence">20</field>
+        <field name="required" eval="True"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_pm"/>
+        <field name="due_days">2</field>
+    </record>
+    <record id="exec_tpl_won_3" model="exec.checklist.template">
+        <field name="name">Kick-off internal</field>
+        <field name="stage_id" ref="crm.stage_lead4"/>
+        <field name="sequence">30</field>
+        <field name="required" eval="False"/>
+        <field name="owner_role_id" ref="exec_project_monitor.exec_role_pm"/>
+        <field name="due_days">5</field>
+    </record>
+</odoo>

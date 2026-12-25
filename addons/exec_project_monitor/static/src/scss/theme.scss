@@ -1,0 +1,324 @@
+:root {
+    --epm-primary: #714B67;
+    --epm-primary-light: #C9B2C2;
+    --epm-primary-dark: #55364D;
+    --epm-primary-soft: #F4EDF2;
+    --epm-primary-tint: #FAF7F9;
+    --epm-ink: #1F2329;
+    --epm-muted: #6B7280;
+    --epm-faint: #98A1AE;
+    --epm-border: #E4E7EC;
+    --epm-canvas: #F5F6F8;
+    --epm-green: #1D7F57;
+    --epm-green-soft: #E8F5EF;
+    --epm-amber: #A15C00;
+    --epm-amber-soft: #FFF3DF;
+    --epm-red: #B33227;
+    --epm-red-soft: #FCE9E7;
+    --epm-blue: #2F66C4;
+    --epm-blue-soft: #EAF2FF;
+}
+
+/* Odoo-purple theme matching the FigCraft/mobile reference. */
+.o_main_navbar {
+    --NavBar-entry-color: #1F2329;
+    --NavBar-brand-color: #1F2329;
+    --NavBar-entry-color--hover: #55364D;
+    --NavBar-entry-color--active: #55364D;
+    --NavBar-entry-bg--hover: rgba(113, 75, 103, 0.08);
+    --NavBar-entry-bg--active: rgba(113, 75, 103, 0.12);
+    --NavBar-entry-backgroundColor: transparent;
+    --NavBar-entry-backgroundColor--hover: rgba(113, 75, 103, 0.08);
+    --NavBar-entry-backgroundColor--focus: rgba(113, 75, 103, 0.08);
+    --NavBar-entry-backgroundColor--active: rgba(113, 75, 103, 0.12);
+    --NavBar-entry-borderColor-active: #714B67;
+    background: #FFFFFF !important;
+    border-bottom-color: #E4E7EC !important;
+    color: #1F2329 !important;
+    box-shadow: 0 1px 0 rgba(85, 54, 77, 0.03);
+}
+
+.o_main_navbar .o_menu_brand,
+.o_main_navbar .o_menu_toggle,
+.o_main_navbar .o_menu_sections a,
+.o_main_navbar .o_menu_sections button,
+.o_main_navbar .o_user_menu,
+.o_main_navbar .dropdown-toggle,
+.o_main_navbar .o_navbar_apps_menu button {
+    color: #1F2329 !important;
+}
+
+.o_main_navbar .o_menu_sections .o_nav_entry:hover,
+.o_main_navbar .o_menu_sections .o_nav_entry:focus,
+.o_main_navbar .o_menu_sections .o_menu_entry_lvl_1:hover {
+    color: #55364D !important;
+}
+
+.o_main_navbar .o_menu_sections .o_nav_entry.active,
+.o_main_navbar .o_menu_sections .o_menu_entry_lvl_1.active {
+    color: #714B67 !important;
+    box-shadow: inset 0 -2px 0 #714B67;
+}
+
+.o_main_navbar .o_navbar_apps_menu button.dropdown-toggle {
+    color: var(--epm-primary) !important;
+}
+
+.o_main_navbar .o_navbar_apps_menu button.dropdown-toggle:hover {
+    color: var(--epm-primary-dark) !important;
+}
+
+.o_main_navbar .o_menu_toggle {
+    color: var(--epm-primary) !important;
+}
+
+.o_main_navbar .o_menu_toggle:hover {
+    color: var(--epm-primary-dark) !important;
+}
+
+.o_main_navbar .o_avatar {
+    background-color: #714B67 !important;
+}
+
+.btn-primary {
+    background-color: var(--epm-primary) !important;
+    border-color: var(--epm-primary) !important;
+    color: #fff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--epm-primary-dark) !important;
+    border-color: var(--epm-primary-dark) !important;
+    color: #fff !important;
+}
+
+a {
+    color: var(--epm-primary);
+}
+
+.text-primary {
+    color: var(--epm-primary-dark) !important;
+}
+
+.bg-primary {
+    background-color: var(--epm-primary) !important;
+}
+
+.text-bg-primary {
+    background-color: var(--epm-primary) !important;
+    color: #fff !important;
+}
+
+.o_list_view .o_data_row.o_selected_row {
+    background-color: var(--epm-primary-soft) !important;
+}
+
+.o_list_view .o_data_row:hover {
+    background-color: var(--epm-primary-tint) !important;
+}
+
+.o_form_view .o_form_statusbar .o_statusbar_status .o_arrow_button.btn-primary {
+    background-color: var(--epm-primary) !important;
+    border-color: var(--epm-primary) !important;
+}
+
+.o_form_view .o_form_statusbar .o_statusbar_status .o_arrow_button.btn-primary::after {
+    border-left-color: var(--epm-primary) !important;
+}
+
+/* ---------- Executive checklist widget ---------- */
+.epm-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.epm-checklist-empty,
+.epm-empty {
+    padding: 18px;
+    color: var(--epm-muted);
+    font-size: 12.5px;
+    text-align: center;
+}
+
+.epm-check-group {
+    border: 1px solid var(--epm-border);
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.epm-check-group-active {
+    border-color: #DCCAD6;
+    box-shadow: 0 0 0 1px rgba(113, 75, 103, 0.08);
+}
+
+.epm-check-header {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border: 0;
+    background: var(--epm-primary-tint);
+    text-align: left;
+    cursor: pointer;
+}
+
+.epm-check-group-active .epm-check-header {
+    background: var(--epm-primary-soft);
+}
+
+.epm-check-dot {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 18px;
+    border-radius: 50%;
+    background: #EEF0F3;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.epm-check-dot-done {
+    background: var(--epm-green);
+}
+
+.epm-check-dot-active {
+    background: var(--epm-primary);
+}
+
+.epm-check-title {
+    flex: 1;
+    color: var(--epm-ink);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.epm-check-count {
+    color: var(--epm-muted);
+    font-size: 11.5px;
+}
+
+.epm-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.epm-pill-done {
+    background: var(--epm-green-soft);
+    color: var(--epm-green);
+}
+
+.epm-pill-active {
+    background: var(--epm-primary-soft);
+    color: var(--epm-primary);
+}
+
+.epm-check-chevron {
+    color: var(--epm-faint);
+    font-size: 11px;
+}
+
+.epm-check-items {
+    padding: 2px 14px 8px 14px;
+}
+
+.epm-check-item {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) 150px 100px;
+    align-items: center;
+    gap: 8px;
+    min-height: 30px;
+    border-top: 1px solid #F0EDF1;
+    color: var(--epm-ink);
+    font-size: 12.5px;
+}
+
+.epm-check-item .form-check-input {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.epm-check-item-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.epm-check-item-done .epm-check-item-name {
+    color: var(--epm-muted);
+    text-decoration: line-through;
+}
+
+.epm-check-item-owner,
+.epm-check-item-due {
+    overflow: hidden;
+    color: var(--epm-muted);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.epm-check-item-due {
+    text-align: right;
+}
+
+.epm-summary .o_horizontal_separator {
+    color: var(--epm-ink);
+    font-weight: 700;
+}
+
+.epm-summary .o_field_progressbar .progress {
+    height: 8px;
+    border-radius: 4px;
+    background: #ECEEF2;
+}
+
+.epm-summary .o_field_progressbar .progress-bar {
+    background-color: var(--epm-primary) !important;
+}
+
+@media (max-width: 768px) {
+    .epm-check-item {
+        grid-template-columns: 18px minmax(0, 1fr);
+    }
+
+    .epm-check-item-owner,
+    .epm-check-item-due {
+        display: none;
+    }
+}
+
+.o_field_exec_checklist {
+    display: block;
+    width: 100%;
+}
+
+.o_form_view .epm-summary {
+    margin: 6px 0 14px;
+    padding: 14px 16px 6px;
+    border: 1px solid var(--epm-border);
+    border-radius: 10px;
+    background: var(--epm-primary-tint);
+}
+
+.o_form_view .epm-summary .o_horizontal_separator {
+    color: var(--epm-primary-dark);
+    font-weight: 700;
+}
+
+.o_form_view .epm-summary .o_field_progressbar .progress {
+    background-color: #ECEEF2;
+}

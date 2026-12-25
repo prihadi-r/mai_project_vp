@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Health status master -->
+    <record id="view_exec_health_status_list" model="ir.ui.view">
+        <field name="name">exec.health.status.list</field>
+        <field name="model">exec.health.status</field>
+        <field name="arch" type="xml">
+            <list string="Health Status" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="level"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_exec_health_status_form" model="ir.ui.view">
+        <field name="name">exec.health.status.form</field>
+        <field name="model">exec.health.status</field>
+        <field name="arch" type="xml">
+            <form string="Health Status">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="level"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_exec_health_status" model="ir.actions.act_window">
+        <field name="name">Health Status</field>
+        <field name="res_model">exec.health.status</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define the health labels used by opportunities and projects.</p>
+        </field>
+    </record>
+
+    <!-- Checklist owner role master -->
+    <record id="view_exec_checklist_owner_list" model="ir.ui.view">
+        <field name="name">exec.checklist.owner.list</field>
+        <field name="model">exec.checklist.owner</field>
+        <field name="arch" type="xml">
+            <list string="Checklist Owner Roles" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_exec_checklist_owner_form" model="ir.ui.view">
+        <field name="name">exec.checklist.owner.form</field>
+        <field name="model">exec.checklist.owner</field>
+        <field name="arch" type="xml">
+            <form string="Checklist Owner Role">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_exec_checklist_owner" model="ir.actions.act_window">
+        <field name="name">Checklist Owner Roles</field>
+        <field name="res_model">exec.checklist.owner</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define the owner roles used on checklist items.</p>
+        </field>
+    </record>
+</odoo>

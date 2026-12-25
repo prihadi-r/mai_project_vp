@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="exec_project_monitor.ChecklistField">
+        <div class="epm-checklist">
+            <div t-if="!groups.length" class="epm-checklist-empty">
+                Belum ada item checklist.
+            </div>
+            <div t-foreach="groups" t-as="group" t-key="group.stage_id"
+                 class="epm-check-group"
+                 t-att-class="{'epm-check-group-active': group.state === 'active'}">
+                <button type="button" class="epm-check-header"
+                        t-on-click="() => this.toggleGroup(group)">
+                    <span class="epm-check-dot"
+                          t-att-class="{'epm-check-dot-done': group.state === 'done', 'epm-check-dot-active': group.state === 'active'}">
+                        <t t-if="group.state === 'done'">✓</t>
+                    </span>
+                    <span class="epm-check-title" t-esc="group.name"/>
+                    <span class="epm-check-count" t-esc="group.done + '/' + group.total"/>
+                    <span t-if="group.state === 'done'" class="epm-pill epm-pill-done">Selesai</span>
+                    <span t-if="group.state === 'active'" class="epm-pill epm-pill-active">Aktif</span>
+                    <span class="epm-check-chevron" t-esc="this.isExpanded(group) ? '▾' : '▸'"/>
+                </button>
+                <div t-if="this.isExpanded(group)" class="epm-check-items">
+                    <div t-foreach="group.items" t-as="item" t-key="item.id"
+                         class="epm-check-item"
+                         t-att-class="{'epm-check-item-done': item.done}">
+                        <input type="checkbox" class="form-check-input epm-check-input"
+                               t-att-checked="item.done"
+                               t-on-change="(ev) => this.toggleItem(item, ev.target.checked)"/>
+                        <span class="epm-check-item-name" t-esc="item.name"/>
+                        <span class="epm-check-item-owner" t-esc="item.owner"/>
+                        <span class="epm-check-item-due" t-esc="item.due"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,55 @@
+{
+  "name": "Executive Project Monitor",
+  "version": "18.0.1.6.0",
+  "category": "Project",
+  "summary": "Executive project and pipeline monitoring for Odoo 18 CE",
+  "description": "Executive Project Monitor\n=========================\n\nA single pane of glass for monitoring opportunities and projects:\n\n* CRM opportunity pipeline using Odoo CRM stages.\n* Reusable checklist generated once per stage and converted to project tasks.\n* Two progress indicators: overall and active stage.\n* Custom executive dashboard built with OWL.\n* Stage report pivots and a graphical board for opportunities and projects.\n* Clickable KPI cards and pipeline stages drill down to matching project and opportunity lists.\n* Health status and checklist owner roles as Many2one master data.\n* Three access groups: User, Manager, Administrator.\n* Manager and Administrator see all projects; User sees projects they created.\n* User and Manager land on the dashboard after login.\n* Non-admin chatter moderation rules.\n* Versioned REST API controller for mobile apps (Bearer API key CRUD for leads, projects, tasks, checklist, dashboard and reports).",
+  "author": "Executive Project Monitor",
+  "website": "https://github.com/",
+  "license": "LGPL-3",
+  "depends": [
+    "base",
+    "crm",
+    "project",
+    "mail",
+    "web"
+  ],
+  "external_dependencies": {
+    "python": [
+      "xlsxwriter"
+    ]
+  },
+  "data": [
+    "security/exec_project_monitor_security.xml",
+    "security/ir.model.access.csv",
+    "data/exec_health_status_data.xml",
+    "data/exec_checklist_owner_data.xml",
+    "data/exec_checklist_template_data.xml",
+    "data/crm_lost_reason_data.xml",
+    "views/exec_master_views.xml",
+    "views/exec_checklist_template_views.xml",
+    "views/crm_lead_views.xml",
+    "views/project_project_views.xml",
+    "views/exec_wizard_views.xml",
+    "views/crm_lost_reason_views.xml",
+    "views/exec_menus.xml"
+  ],
+  "assets": {
+    "web.assets_backend": [
+      "exec_project_monitor/static/src/scss/theme.scss",
+      "exec_project_monitor/static/src/js/chatter_patch.js",
+      "exec_project_monitor/static/src/js/checklist_field.js",
+      "exec_project_monitor/static/src/xml/checklist_field.xml",
+      "exec_project_monitor/static/src/dashboard/dashboard.js",
+      "exec_project_monitor/static/src/report/report.js",
+      "exec_project_monitor/static/src/dashboard/dashboard.xml",
+      "exec_project_monitor/static/src/report/report.xml",
+      "exec_project_monitor/static/src/scss/dashboard.scss",
+      "exec_project_monitor/static/src/scss/report.scss"
+    ]
+  },
+  "post_init_hook": "post_init_hook",
+  "installable": true,
+  "application": true,
+  "auto_install": false
+}

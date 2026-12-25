@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_exec_checklist_template_list" model="ir.ui.view">
+        <field name="name">exec.checklist.template.list</field>
+        <field name="model">exec.checklist.template</field>
+        <field name="arch" type="xml">
+            <list string="Template Checklist" editable="bottom" default_order="stage_id, sequence, id">
+                <field name="stage_id" options="{'no_create': True}"/>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="required"/>
+                <field name="owner_role_id" options="{'no_create': True}"/>
+                <field name="due_days"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_exec_checklist_template_form" model="ir.ui.view">
+        <field name="name">exec.checklist.template.form</field>
+        <field name="model">exec.checklist.template</field>
+        <field name="arch" type="xml">
+            <form string="Template Checklist Item">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Checklist item"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="stage_id" domain="[('exec_is_pipeline', '=', True)]" options="{'no_create': True}"/>
+                            <field name="sequence"/>
+                            <field name="required"/>
+                        </group>
+                        <group>
+                            <field name="owner_role_id" options="{'no_create': True}"/>
+                            <field name="due_days"/>
+                            <field name="due_label"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_exec_checklist_template_search" model="ir.ui.view">
+        <field name="name">exec.checklist.template.search</field>
+        <field name="model">exec.checklist.template</field>
+        <field name="arch" type="xml">
+            <search string="Search Template Checklist">
+                <field name="name"/>
+                <field name="stage_id"/>
+                <field name="owner_role_id"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_owner" string="Owner Role" context="{'group_by': 'owner_role_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_exec_checklist_template" model="ir.actions.act_window">
+        <field name="name">Template Checklist</field>
+        <field name="res_model">exec.checklist.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_active': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create the common checklist items for each pipeline stage.</p>
+        </field>
+    </record>
+</odoo>

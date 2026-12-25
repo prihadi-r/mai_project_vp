@@ -1,0 +1,39 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_exec_health_status_user,exec.health.status.user,model_exec_health_status,group_exec_user,1,0,0,0
+access_exec_health_status_manager,exec.health.status.manager,model_exec_health_status,group_exec_manager,1,0,0,0
+access_exec_health_status_system,exec.health.status.system,model_exec_health_status,base.group_system,1,1,1,1
+access_exec_checklist_owner_user,exec.checklist.owner.user,model_exec_checklist_owner,group_exec_user,1,0,0,0
+access_exec_checklist_owner_manager,exec.checklist.owner.manager,model_exec_checklist_owner,group_exec_manager,1,0,0,0
+access_exec_checklist_owner_system,exec.checklist.owner.system,model_exec_checklist_owner,base.group_system,1,1,1,1
+access_exec_checklist_template_user,exec.checklist.template.user,model_exec_checklist_template,group_exec_user,1,0,0,0
+access_exec_checklist_template_manager,exec.checklist.template.manager,model_exec_checklist_template,group_exec_manager,1,0,0,0
+access_exec_checklist_template_system,exec.checklist.template.system,model_exec_checklist_template,base.group_system,1,1,1,1
+access_exec_checklist_item_user,exec.checklist.item.user,model_exec_checklist_item,group_exec_user,1,1,1,0
+access_exec_checklist_item_manager,exec.checklist.item.manager,model_exec_checklist_item,group_exec_manager,1,1,1,1
+access_exec_checklist_item_system,exec.checklist.item.system,model_exec_checklist_item,base.group_system,1,1,1,1
+access_exec_dashboard_user,exec.dashboard.user,model_exec_dashboard,group_exec_user,1,0,0,0
+access_exec_dashboard_manager,exec.dashboard.manager,model_exec_dashboard,group_exec_manager,1,0,0,0
+access_exec_dashboard_system,exec.dashboard.system,model_exec_dashboard,base.group_system,1,0,0,0
+access_exec_convert_project_wizard_user,exec.convert.project.wizard.user,model_exec_convert_project_wizard,group_exec_user,1,1,1,1
+access_exec_convert_project_wizard_manager,exec.convert.project.wizard.manager,model_exec_convert_project_wizard,group_exec_manager,1,1,1,1
+access_exec_convert_project_wizard_system,exec.convert.project.wizard.system,model_exec_convert_project_wizard,base.group_system,1,1,1,1
+access_crm_lead_exec_user,crm.lead exec user,crm.model_crm_lead,group_exec_user,1,1,1,0
+access_crm_lead_exec_manager,crm.lead exec manager,crm.model_crm_lead,group_exec_manager,1,1,1,1
+access_crm_lead_exec_system,crm.lead exec system,crm.model_crm_lead,base.group_system,1,1,1,1
+access_crm_lead_lost_exec_user,crm.lead.lost exec user,crm.model_crm_lead_lost,group_exec_user,1,1,1,1
+access_crm_lead_lost_exec_manager,crm.lead.lost exec manager,crm.model_crm_lead_lost,group_exec_manager,1,1,1,1
+access_crm_lead_lost_exec_system,crm.lead.lost exec system,crm.model_crm_lead_lost,base.group_system,1,1,1,1
+access_crm_lost_reason_exec_user,crm.lost.reason exec user,crm.model_crm_lost_reason,group_exec_user,1,0,0,0
+access_crm_lost_reason_exec_manager,crm.lost.reason exec manager,crm.model_crm_lost_reason,group_exec_manager,1,0,0,0
+access_crm_lost_reason_exec_system,crm.lost.reason exec system,crm.model_crm_lost_reason,base.group_system,1,1,1,1
+access_project_project_exec_user,project.project exec user,project.model_project_project,group_exec_user,1,1,1,0
+access_project_project_exec_manager,project.project exec manager,project.model_project_project,group_exec_manager,1,1,1,1
+access_project_project_exec_system,project.project exec system,project.model_project_project,base.group_system,1,1,1,1
+access_project_task_exec_user,project.task exec user,project.model_project_task,group_exec_user,1,1,1,1
+access_project_task_exec_manager,project.task exec manager,project.model_project_task,group_exec_manager,1,1,1,1
+access_project_task_exec_system,project.task exec system,project.model_project_task,base.group_system,1,1,1,1
+access_crm_scoring_frequency_exec_user,crm.lead.scoring.frequency exec user,crm.model_crm_lead_scoring_frequency,group_exec_user,1,0,0,0
+access_crm_scoring_frequency_exec_manager,crm.lead.scoring.frequency exec manager,crm.model_crm_lead_scoring_frequency,group_exec_manager,1,0,0,0
+access_crm_scoring_frequency_field_exec_user,crm.lead.scoring.frequency.field exec user,crm.model_crm_lead_scoring_frequency_field,group_exec_user,1,0,0,0
+access_crm_scoring_frequency_field_exec_manager,crm.lead.scoring.frequency.field exec manager,crm.model_crm_lead_scoring_frequency_field,group_exec_manager,1,0,0,0
+access_res_partner_exec_user,res.partner exec user,base.model_res_partner,group_exec_user,1,1,1,0

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="exec_health_on_track" model="exec.health.status">
+        <field name="name">On Track</field>
+        <field name="sequence">10</field>
+        <field name="level">0</field>
+    </record>
+    <record id="exec_health_at_risk" model="exec.health.status">
+        <field name="name">At Risk</field>
+        <field name="sequence">20</field>
+        <field name="level">1</field>
+    </record>
+    <record id="exec_health_off_track" model="exec.health.status">
+        <field name="name">Off Track</field>
+        <field name="sequence">30</field>
+        <field name="level">2</field>
+    </record>
+</odoo>
